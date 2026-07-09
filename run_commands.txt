@@ -1,0 +1,17 @@
+# Count training data pairs
+powershell -Command "(Get-ChildItem data/training_data -Filter *.json).Count"
+
+# Step 1: Train the model on training data (outputs to models/extraction_model_v2.pt)
+python src/pipeline2.py --mode train
+
+# Step 2: Run full manual story generation & extraction roundtrip (uses .env keys, outputs to data/output/)
+python src/pipeline2.py --mode full --setting war --relationship "rival nations" --outcome "make the winner feel like one"
+
+# Step 3: Reconstruct a chess game matching the extracted emotions (outputs data/output/reconstructed_game.pgn)
+python src/pipeline3.py --mode search --beam-width 3 --search-depth 1 --emotional-sequence data/output/s2.json
+
+# Step 4: Extract reconstructed emotional vectors (outputs data/output/s3.json)
+python src/pipeline1.py --pgn data/output/reconstructed_game.pgn --out-emotional data/output/s3.json
+
+# Step 5: Evaluate roundtrip fidelity (compares data/input/emotional_sequence.json & data/output/s3.json)
+python src/evaluate.py

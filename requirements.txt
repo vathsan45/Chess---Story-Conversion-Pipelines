@@ -1,0 +1,8 @@
+torch
+sentence-transformers
+python-chess
+chromadb
+Flask
+groq
+zstandard
+python-dotenv

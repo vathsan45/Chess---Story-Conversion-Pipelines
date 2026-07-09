@@ -1,0 +1,35 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch checkpoints / model weights (exclude large files)
+models/*.pt
+
+# Configuration and secrets
+.env
+.env.local
+
+# Databases and ChromaDB caches
+db/
+
+
+# Dataset files (large PGN archives)
+*.pgn.zst
+*.pgn.gz
+
+# Local output and logs
+data/output/*
+!data/output/.gitkeep
+logs/*.csv
+logs/*.log
+
+# Training and retraining datasets (exclude generated files)
+data/training_data/
+data/retrain_data/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -3,6 +3,7 @@ sentence-transformers
 python-chess
 chromadb
 Flask
+gunicorn
 groq
 zstandard
 python-dotenv

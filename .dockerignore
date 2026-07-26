@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.env
+.env.local
+research/
+docs/
+*.pgn.zst
+*.pgn.gz
+data/training_data/
+data/retrain_data/
+logs/*.csv
+logs/*.log

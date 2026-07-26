@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: chess-emo-app
+    runtime: docker
+    plan: standard          # torch + sentence-transformers need more than the free 512MB tier
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: GROQ_API_KEYS
+        sync: false          # set in Render dashboard, comma-separated keys
+      - key: LLM_MODEL
+        value: llama-3.3-70b-versatile
+      - key: STOCKFISH_PATH
+        value: /usr/games/stockfish   # Debian's apt package installs it here
+    disk:
+      name: chess-emo-data
+      mountPath: /app/db
+      sizeGB: 5              # holds the growing ChromaDB position cache

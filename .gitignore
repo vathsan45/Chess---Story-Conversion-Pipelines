@@ -3,14 +3,20 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# PyTorch checkpoints / model weights (exclude large files)
-models/*.pt
+# PyTorch checkpoints / model weights
+# extraction_model_v2.pt is small (~520K) and required at runtime, so it is
+# tracked. Anything else dropped in models/ stays ignored.
+models/*
+!models/extraction_model_v2.pt
+!models/.gitkeep
 
 # Configuration and secrets
 .env
 .env.local
 
 # Databases and ChromaDB caches
+# db/position_db is the live runtime cache (grows via Pipeline 3 beam search);
+# it's rebuilt on demand and belongs on a persistent disk in prod, not in git.
 db/
 
 
